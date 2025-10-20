@@ -725,15 +725,8 @@ def search_assertions_by_coordinates(coordinates, search_mode='any'):
 
 
 def get_variants_by_ids(variant_id_list):
-    logging.info('Getting variants...')
-    variants = _get_elements_by_ids('variant', variant_id_list)
-    gene_ids = set()
-    for variant in variants:
-        gene_ids.add(variant.gene_id)
-    if gene_ids:
-        logging.info('Caching gene details...')
-        _get_elements_by_ids('gene', gene_ids)
-    return variants
+    """TODO: Implement this function"""
+    pass
 
 
 def get_variant_by_id(variant_id):
