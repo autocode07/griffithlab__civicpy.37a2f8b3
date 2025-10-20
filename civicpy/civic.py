@@ -564,11 +564,12 @@ class CivicAttribute(CivicRecord, dict):
 
     def __repr__(self):
         try:
-            _id = self.id
+            if hasattr(self, 'id') and self.id is not None:
+                return f'<CIViC {self.type} {self.id}>'
+            else:
+                return f'<CIViC {self.type}>'
         except AttributeError:
-            return f'<CIViC Attribute {self.type}>'
-        else:
-            return f'<CIViC Attribute {self.type} {self.id}>'
+            return f'<CIViC {getattr(self, "type", "Attribute")}>'
 
     def __init__(self, **kwargs):
         kwargs['partial'] = False
