@@ -645,7 +645,8 @@ def _get_elements_by_ids(element, id_list=[], allow_cached=True, get_all=False):
 
 
 def _get_element_by_id(element, id, allow_cached=True):
-    return _get_elements_by_ids(element, [id], allow_cached)[0]
+    """TODO: Implement this function"""
+    pass
 
 
 def _construct_get_all_payload():
