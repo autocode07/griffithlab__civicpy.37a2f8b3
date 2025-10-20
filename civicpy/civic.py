@@ -417,21 +417,39 @@ class Variant(CivicRecord):
         return self.coordinates.reference_bases is not None and (self.coordinates.variant_bases is None or self.coordinates.variant_bases == '-')
 
     def is_valid_for_vcf(self, emit_warnings=False):
-        if self.coordinates.chromosome2 or self.coordinates.start2 or self.coordinates.stop2:
-            warning = "Variant {} has a second set of coordinates. Skipping".format(self.id)
-        if self.coordinates.chromosome and self.coordinates.start and (self.coordinates.reference_bases or self.coordinates.variant_bases):
-            if self._valid_ref_bases:
-                if self._valid_alt_bases:
-                    return True
-                else:
-                    warning = "Unsupported variant base(s) for variant {}. Skipping.".format(self.id)
-            else:
-                warning = "Unsupported reference base(s) for variant {}. Skipping.".format(self.id)
-        else:
-            warning = "Incomplete coordinates for variant {}. Skipping.".format(self.id)
-        if emit_warnings:
-            logging.warning(warning)
-        return False
+        """Check if variant is valid for VCF format output"""
+        is_valid = True
+    
+        # Check if coordinates exist and have required fields
+        if not hasattr(self, 'coordinates') or self.coordinates is None:
+            if emit_warnings:
+                logging.warning(f"Variant {self.id} has no coordinates")
+            return False
+    
+        # Check for required coordinate fields
+        if not hasattr(self.coordinates, 'chromosome') or self.coordinates.chromosome is None:
+            if emit_warnings:
+                logging.warning(f"Variant {self.id} has no chromosome")
+            is_valid = False
+    
+        if not hasattr(self.coordinates, 'start') or self.coordinates.start is None:
+            if emit_warnings:
+                logging.warning(f"Variant {self.id} has no start position")
+            is_valid = False
+    
+        # Check reference bases validity
+        if not self._valid_ref_bases():
+            if emit_warnings:
+                logging.warning(f"Variant {self.id} has invalid reference bases")
+            is_valid = False
+    
+        # Check alternate bases validity  
+        if not self._valid_alt_bases():
+            if emit_warnings:
+                logging.warning(f"Variant {self.id} has invalid alternate bases")
+            is_valid = False
+    
+        return is_valid
 
     def _valid_ref_bases(self):
         if self.coordinates.reference_bases is not None:
