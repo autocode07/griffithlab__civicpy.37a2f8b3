@@ -576,15 +576,13 @@ class CivicAttribute(CivicRecord, dict):
             self.__setattr__(k, v)
         super().__init__(**kwargs)
 
-    def __hash__(self):
+    def __repr__(self):
         try:
             _id = self.id
         except AttributeError:
-            raise NotImplementedError
-        if _id is not None:
-            return CivicRecord.__hash__(self)
+            return f'<CIViC Attribute {self.type}>'
         else:
-            raise ValueError
+            return f'<CIViC Attribute {self.type} {self.id}>'
 
     @property
     def site_link(self):
