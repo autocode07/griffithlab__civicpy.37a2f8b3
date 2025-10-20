@@ -233,9 +233,8 @@ def update_cache(from_remote_cache=True, remote_cache_url=REMOTE_CACHE_URL,
 
 
 def _make_local_cache_path_if_missing(local_cache_path):
-    p = Path(local_cache_path)
-    if not p.parent.is_dir():
-        os.makedirs(p.parent)
+    """TODO: Implement this function"""
+    Path(local_cache_path).parent.mkdir(parents=True, exist_ok=True)
 
 
 class CivicRecord:
