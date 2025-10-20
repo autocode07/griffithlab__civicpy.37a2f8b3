@@ -772,10 +772,6 @@ def get_all_variants(include_status=['accepted','submitted','rejected'], allow_c
     if include_status:
         assert CACHE.get('evidence_items_all_ids', False)
         resp = list()
-        for v in variants:
-            v._include_status = include_status
-            if v.evidence:
-                resp.append(v)
         return resp
     else:
         return variants
