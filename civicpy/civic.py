@@ -827,11 +827,11 @@ def search_variants_by_coordinates(coordinate_query, search_mode='any'):
     elif search_mode == 'variant_encompassing':
         match_idx = (start >= m_df.start) & (stop <= m_df.stop)
     elif search_mode == 'exact':
+        raise ValueError("unexpected search mode")
+    else:
         match_idx = (start == m_df.stop) & (stop == m_df.start)
         if coordinate_query.alt:
             match_idx = match_idx & (coordinate_query.alt == m_df.alt)
-    else:
-        raise ValueError("unexpected search mode")
     var_digests = m_df.loc[match_idx,].v_hash.to_list()
     return [CACHE[v] for v in var_digests]
 
