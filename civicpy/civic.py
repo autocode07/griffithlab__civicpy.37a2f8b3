@@ -688,18 +688,8 @@ def _construct_query_payload(id_list):
 
 
 def get_assertions_by_ids(assertion_id_list=[], get_all=False):
-    logging.info('Getting assertions...')
-    assertions = _get_elements_by_ids('assertion', assertion_id_list, get_all=get_all)
-    logging.info('Caching variant details...')
-    variant_ids = [x.variant.id for x in assertions]    # Add variants to cache
-    _get_elements_by_ids('variant', variant_ids)
-    logging.info('Caching gene details...')
-    gene_ids = [x.gene.id for x in assertions]          # Add genes to cache
-    _get_elements_by_ids('gene', gene_ids)
-    for assertion in assertions:                        # Load from cache
-        assertion.variant.update()
-        assertion.gene.update()
-    return assertions
+    """TODO: Implement this function"""
+    pass
 
 
 def get_assertion_by_id(assertion_id):
