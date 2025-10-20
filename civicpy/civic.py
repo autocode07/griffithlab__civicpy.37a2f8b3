@@ -716,7 +716,6 @@ def get_all_assertions(include_status=['accepted','submitted','rejected'], allow
 
 
 def search_assertions_by_coordinates(coordinates, search_mode='any'):
-    variants = search_variants_by_coordinates(coordinates, search_mode=search_mode)
     assertions = set()
     for v in variants:
         if v.assertions:
